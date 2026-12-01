@@ -29,7 +29,7 @@ p{margin:0}
 .frame{position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 8px #0a0a0a,0 0 0 9px #3d3d3d,0 24px 50px rgba(0,0,0,.55);touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
 .frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .badge{position:absolute;left:12px;top:12px;min-width:56px;height:56px;padding:0 14px;border-radius:28px;background:rgba(8,8,8,.84);display:grid;place-items:center;font-stretch:125%;font-weight:900;font-size:28px;line-height:1;box-shadow:inset 0 0 0 2px #5a5a5a;pointer-events:none}
-.badge.word{font-size:15px;font-weight:800;letter-spacing:.01em}
+.badge.word{font-size:15px;font-weight:800;letter-spacing:.01em;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .flipping .badge{animation:tick .18s ease-out}
 @keyframes tick{from{transform:rotate(-24deg) scale(.86)}to{transform:none}}
 .tap{position:absolute;right:12px;bottom:12px;padding:6px 12px;border-radius:16px;background:rgba(8,8,8,.7);font-size:13px;color:#ddd;pointer-events:none}
@@ -115,6 +115,25 @@ p{margin:0}
 .more h3{font-size:24px;margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{padding:7px 13px;border-radius:18px;background:var(--bg3);font-size:15px}
+.match{margin-top:40px}
+.match h3{font-size:24px}
+.mnote{color:var(--mute);font-size:15px;margin:6px 0 16px;max-width:52em}
+.mlist{display:grid;gap:14px}
+@media(min-width:900px){.mlist{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mcard{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.mcard.on{border-color:var(--red)}
+.mtop{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.mtop h4{margin:0;font-stretch:112%;font-size:19px;line-height:1.15}
+.pct{font-weight:800;font-variant-numeric:tabular-nums;color:var(--red2);white-space:nowrap}
+.msim{color:var(--mute);font-size:14px}
+.mdiff{font-size:15px}
+.mcard details{font-size:14px;color:var(--mute)}
+.mcard summary{cursor:pointer;color:var(--ink);min-height:32px;display:flex;align-items:center}
+.mcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:8px 0 0}
+.mcard dt{color:var(--mute)}.mcard dd{margin:0;color:var(--ink);text-align:right;font-variant-numeric:tabular-nums}
+.mact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
+.mact a{color:var(--ink);font-weight:600;font-size:15px}
+.mact .ghost{min-height:40px;padding:0 16px}
 ol.steps{margin:0;padding-left:1.3em;display:grid;gap:10px}
 ol.steps li{padding-left:4px}
 ol.steps li::marker{color:var(--red2);font-weight:800}
@@ -193,12 +212,12 @@ ol.steps li::marker{color:var(--red2);font-weight:800}
         <div class="tap">Tap to compare</div>
       </div>
       <div class="thumbs" id="thumbs"></div>
-      <p class="pvnote">Tap the photo to flip between your recipe and the camera's out-of-box Provia.</p>
+      <p class="pvnote">Tap the photo to flip between the look shown and the camera's out-of-box Provia.</p>
     </div>
     <div class="rx" id="rxCard">
       <div class="rxhead">
         <div class="rxsym" aria-hidden="true">R<sub>x</sub></div>
-        <p><strong id="rxName">Golden Neg</strong>Fujifilm X100VI film recipe</p>
+        <p><strong id="rxName">Golden Neg</strong>Custom X100VI recipe from your exam</p>
       </div>
       <div class="rxrows" id="rxRows"></div>
       <div class="rxfoot">
@@ -207,6 +226,11 @@ ol.steps li::marker{color:var(--red2);font-weight:800}
       </div>
     </div>
   </div>
+  <section class="match">
+    <h3>Closest published recipes</h3>
+    <p class="mnote">Your prescription above is custom: its name and numbers come from your picks, not from a published recipe. These are the closest real recipes from Fuji X Weekly, with what each does differently. Tap Preview to see one on the photo.</p>
+    <div class="mlist" id="mlist"></div>
+  </section>
   <div class="more">
     <div>
       <h3>What your eyes picked</h3>
@@ -227,7 +251,7 @@ ol.steps li::marker{color:var(--red2);font-weight:800}
       </ol>
     </div>
   </div>
-  <p class="fine">The flips are simulations of how each setting moves a picture, made in your browser from sample photos. They show direction and feel, not exact in-camera output, and grain is exaggerated so you can see it; on the X100VI's 40MP files it's finer. Photos from Unsplash by Robert Bye, Eugenia Pan&rsquo;kiv, &Scaron;tefan &Scaron;tefan&ccaron;&iacute;k, Aleksey Cherenkevich, Omid Armin, Ilham Ramadhan and Harry Gillen.</p>
+  <p class="fine">The flips are simulations of how each setting moves a picture, made in your browser from sample photos. They show direction and feel, not exact in-camera output, and grain is exaggerated so you can see it; on the X100VI's 40MP files it's finer. Published recipes by Fuji X Weekly (fujixweekly.com) and the photographers credited there; previews of them are approximate too. Photos from Unsplash by Robert Bye, Eugenia Pan&rsquo;kiv, &Scaron;tefan &Scaron;tefan&ccaron;&iacute;k, Aleksey Cherenkevich, Omid Armin, Ilham Ramadhan and Harry Gillen.</p>
 </section>
 
 <script>
@@ -787,6 +811,122 @@ async function startExam(mode) {
   busy = false;
 }
 
+/* Published Fuji X Weekly recipes (X-Trans V settings as posted on fujixweekly.com). */
+const FXW = 'https://fujixweekly.com/';
+const RECIPES = [
+  ['Fujicolor Reala 100','2023/09/06/fujicolor-reala-100-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','cneg',1,0,2,1,'Daylight',0,0,400,-1,-1,0,-2,-3,0,1],
+  ['Kodachrome 64','2022/11/28/kodachrome-64-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','chrome',1,0,2,0,'Daylight',2,-5,200,0,0.5,2,1,3,0,0.67],
+  ['1976 Kodak','2023/08/03/1976-kodak-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','nneg',2,0,2,0,'Auto',-2,-4,200,1.5,3,4,-2,-3,0.33,1],
+  ['Kodak Portra 800 v3','2024/02/14/kodak-portra-800-v3-fujifilm-x-t5-x-trans-v-x-e4-x-trans-iv-film-simulation-recipe/','chrome',2,1,2,0,'6600K',-1,-3,400,-2,-0.5,3,-2,-3,0.33,1.33],
+  ['Fujicolor Super HG v2','2023/07/20/fujicolor-super-hg-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','cneg',1,1,1,1,'Auto White Priority',-3,-1,400,-1,1,2,0,2,0.67,1],
+  ['Kodak Portra 400 v2','2022/12/16/kodak-portra-400-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','chrome',2,0,2,0,'5200K',1,-6,400,0,-2,2,-2,-2,0.33,1],
+  ['Pushed CineStill 800T','2023/07/22/pushed-cinestill-800t-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','bleach',2,1,2,1,'7700K',-9,5,400,-0.5,1.5,3,0,-3,-0.33,0.67],
+  ['Vivid Velvia','2025/10/28/vivid-velvia-fujifilm-x-e5-x-trans-v-film-simulation-recipe/','velvia',1,0,2,1,'Auto Ambience Priority',1,-3,400,-1,-1,4,1,3,0.33,1],
+  ['Reala Ace','2023/09/15/reala-ace-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','cneg',1,0,2,2,'Auto',-1,1,400,-1.5,-2,2,0,-2,-0.33,1],
+  ['Nostalgia Negative','2022/11/22/nostalgia-negative-my-first-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','nneg',2,0,2,1,'Daylight',3,-3,400,-1,1,4,-1,-3,0,0.67],
+  ['Timeless Negative','2022/11/30/timeless-negative-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','nneg',1,0,2,0,'Auto',2,-3,400,2,-2,-3,0,-2,-0.67,0.33],
+  ['Kodak Gold 200','2023/10/24/kodak-gold-200-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','chrome',2,0,1,0,'Daylight',4,-5,400,-1.5,0.5,3,-2,-2,0.67,1],
+  ['Kodak Ultramax 400','2023/01/17/kodak-ultramax-400-a-film-simulation-recipe-for-the-fujifilm-x-t5-x-trans-v/','chrome',2,1,1,0,'Auto',1,-5,'Auto',1,1,4,0,3,0.33,1],
+  ['Superia Xtra 400','2022/12/09/superia-xtra-400-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','cneg',2,0,0,1,'Auto',3,-5,400,0,-1,4,-1,-2,0,1],
+  ['Kodak Vision3 250D v2','2023/12/19/kodak-vision3-250d-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','nneg',2,0,2,0,'Fluorescent 1',-5,0,200,4,3,-1,-2,-2,0,0.67],
+  ['CineStill 800T','2024/04/16/cinestill-800t-fujifilm-x-trans-v-film-simulation-recipe/','eterna',2,1,2,1,'Fluorescent 3',-6,-4,400,0,2,4,-3,-5,-0.33,0.67],
+  ['Kodak Portra 160 v2','2023/11/10/kodak-portra-160-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','chrome',1,0,1,1,'Daylight',4,-5,'P-Auto',null,null,0,-1,-2,0.33,1],
+  ['Kodak Royal Gold 400','2024/03/06/kodak-royal-gold-400-fujifilm-x-trans-iv-x-trans-v-film-simulation-recipe/','cneg',2,0,2,1,'Shade',3,5,400,-1,1,4,-1,-3,0.33,0.67],
+  ['Vintage Bronze','2023/01/13/vintage-bronze-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','bleach',1,1,0,0,'Daylight',6,-8,200,0,-1,0,-2,-2,-0.67,0],
+  ['Pacific Blues','2022/12/06/pacific-blues-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','cneg',2,1,2,1,'5800K',1,-3,400,-2,3,4,-2,-3,0.67,1],
+  ['Classic Amber','2025/11/01/classic-amber-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','cneg',1,1,2,2,'Fluorescent 1',1,-6,400,-1.5,2.5,4,-2,-3,0.67,1],
+  ["Thommy's Ektachrome",'2023/03/24/thommys-ektachrome-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','nneg',1,0,1,0,'5000K',-1,3,100,1.5,1.5,1,-1,-2,0,0.33],
+  ['Fujicolor Natura 1600','2024/02/29/fujicolor-natura-1600-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','cneg',2,1,2,1,'5500K',-1,-2,400,-1.5,1.5,-2,-2,-4,0.33,1],
+  ['Eterna Summer','2024/04/08/eterna-summer-fujifilm-x-trans-iv-x-trans-v-film-simulation-recipe/','eterna',2,0,2,1,'Daylight',3,-7,200,2.5,0,4,-1,-3,-0.33,0.67],
+  ['Vintage Cinema','2024/06/07/vintage-cinema-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','nneg',2,0,2,0,'4900K',3,3,400,3,-2,-1,-2,-4,-2,-0.33],
+  ['Texas Sun','2024/12/04/texas-sun-fujifilm-x-trans-v-film-simulation-recipe/','chrome',2,0,2,1,'6500K',2,-6,200,-2,-0.5,4,-2,0,0.67,1],
+  ['Easy Reala Ace','2024/06/20/easy-reala-ace-fujifilm-x100vi-x-trans-v-film-simulation-recipe/','reala',1,0,2,1,'Auto',0,0,400,-1,0,0,0,0,0.33,1],
+  ['Kodak Negative','2022/12/22/kodak-negative-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','nneg',1,1,0,0,'Auto',1,-4,400,-0.5,2.5,4,-1,-3,0.33,0.67],
+  ['Pushed Analog','2024/08/29/pushed-analog-fujifilm-x-t50-x-trans-v-film-simulation-recipe/','reala',2,0,2,2,'Fluorescent 1',-3,-2,200,1.5,2,4,-1,-3,0.33,0.67],
+  ['Kodachrome 25','2023/03/06/kodachrome-25-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','chrome',0,0,2,1,'Daylight',2,-4,400,0.5,-0.5,1,3,3,0,0.67],
+  ['Agfa Ultra 100 v2','2024/02/20/agfa-ultra-100-v2-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','nneg',1,1,1,1,'5800K',-3,-3,400,1.5,1,3,-2,-2,0,1],
+  ['Kodak Vericolor Warm','2022/12/12/kodak-vericolor-warm-fujifilm-x-t5-x-trans-v-film-simulation-recipe/','nneg',1,0,2,2,'3000K',8,-9,100,-2,-1,2,-2,-2,0,0.67],
+  ["Reggie's Portra",'2022/06/11/fujifilm-x-trans-iv-film-simulation-recipe-reggies-portra/','chrome',1,0,2,0,'Auto',2,-4,'Auto',-1,-1,2,-2,0,null,null],
+  ['Vibrant Arizona','2023/04/25/getting-a-wes-anderson-look-from-your-fujifilm-camera-4-new-film-simulation-recipes/','chrome',1,0,0,1,'4350K',6,-8,'P-Strong',null,null,4,-2,-3,0.67,1.33],
+  ['CineStill 400D v1','2023/01/17/cinestill-400d-v1-a-fujifilm-x-trans-iv-v-film-simulation-recipe/','astia',2,0,2,2,'Fluorescent 1',-6,-3,200,3,1,2,-2,-4,-0.33,0.67],
+  ['Provia Positive','2026/05/27/fujifilm-recipe-provia-positive/','provia',2,0,2,2,'Auto White Priority',2,-3,400,-1,1,4,-1,2,0.33,1],
+  ['Astia Azure','2026/11/09/astia-azure-a-fujifilm-x-trans-iv-x-trans-v-film-simulation-recipe/','astia',1,0,2,2,'Shade',-2,-2,400,-1.5,-1,-2,-2,2,0.67,1.33],
+  /* black and white: [name, path, sim, grain, size, filter, wc, mg, dr, H, S, sharp, clarity, expLo, expHi] */
+].map(a => ({ name: a[0], url: FXW + a[1], sim: a[2], grain: a[3], size: a[4], cce: a[5], ccb: a[6], wbName: a[7], R: a[8], B: a[9], dr: a[10], H: a[11], S: a[12], color: a[13], sharp: a[14], clarity: a[15], ex: a[16] == null ? null : [a[16], a[17]], mono: false }))
+.concat([
+  ['Kodak Tri-X 400','2020/06/18/fujifilm-x100v-film-simulation-recipe-kodak-tri-x-400','acros',2,1,'',0,0,200,0,3,1,4,0.33,1],
+  ['Ilford FP4 Plus 125','2022/12/28/ilford-fp4-plus-125-fujifilm-x-t5-x-trans-v-x-trans-iv-film-simulation-recipe/','mono',1,1,'',0,0,200,-0.5,-1.5,0,2,-1,-0.33],
+  ['Kodak T-Max P3200','2023/05/18/kodak-t-max-p3200-a-fujifilm-film-simulation-recipe-for-x-trans-iv-v/','acros',2,1,'',-1,-1,400,1,3,2,1,0,0.67],
+  ['Agfa Scala','2026/02/27/agfa-scala-fujifilm-recipe-for-x-trans-v-cameras/','acros',1,0,'',0,0,100,4,0,1,2,-0.33,0.33],
+  ['Classic B&W','2025/08/03/classic-bw-film-simulation-recipe/','acros',2,1,'g',0,0,200,3,4,1,3,0,0.67],
+  ['Kodak Plus-X 125','2025/09/21/kodak-plus-x-125-fujifilm-x-trans-iv-x-trans-v-film-simulation-recipe/','acros',1,1,'',0,0,200,-1,1,-1,2,-0.67,-0.33],
+  ['Kodak T-Max 100 Hard Tone','2024/10/04/kodak-t-max-100-hard-tone-a-film-simulation-recipe-for-fujifilm-x-trans-iv-x-trans-v-cameras-part-1/','mono',1,1,'g',0,0,200,0.5,2.5,-1,-1,-0.67,0.67]
+].map(a => ({ name: a[0], url: FXW + a[1], sim: a[2], grain: a[3], size: a[4], filter: a[5], wc: a[6], mg: a[7], dr: a[8], H: a[9], S: a[10], sharp: a[11], clarity: a[12], ex: [a[13], a[14]], mono: true })));
+
+/* White balance presets, roughly converted into the exam's warmth (W) and tint (T) units. */
+function presetWT(name) {
+  const k = /^(\d{4})K$/.exec(name);
+  if (k) return [(182 - 1e6 / +k[1]) / 25, 0];
+  return ({ 'Daylight': [0, 0], 'Auto': [0, 0], 'Auto White Priority': [-0.5, 0], 'Auto Ambience Priority': [0.7, 0], 'Shade': [2, 0],
+    'Fluorescent 1': [1.1, 1], 'Fluorescent 2': [-0.5, 1], 'Fluorescent 3': [-2.2, 1], 'Incandescent': [-5, 0] })[name] || [0, 0];
+}
+function recipeTones(r) {
+  if (r.H != null) return [r.H, r.S];
+  return r.dr === 'P-Strong' ? [-2, -2] : [-1, -1];
+}
+const expMid = r => r.ex ? (r.ex[0] + r.ex[1]) / 2 : 0.33;
+/* The recipe described in the exam's own taste terms, so it can be compared with your picks. */
+function recipeTaste(r) {
+  const s = SIMS[r.sim], tones = recipeTones(r);
+  if (r.mono) return { mono: true, H: tones[0] + s.H, S: tones[1] + s.S, filter: r.filter, wc: r.wc, grain: r.grain, size: r.size, sharp: r.sharp, clarity: r.clarity, exp: expMid(r) - 0.33 };
+  const pw = presetWT(r.wbName), W = (r.R - r.B) / 2.25 + pw[0], T = (1.25 * r.R + r.B) / 2.25 + pw[1];
+  return { mono: false, color: r.color + (s.sat - 1) / 0.12, H: tones[0] + s.H, S: tones[1] + s.S, W: W + (s.warm || 0), T, grain: r.grain, size: r.size, sharp: r.sharp, clarity: r.clarity, cce: r.cce, ccb: r.ccb, exp: expMid(r) - 0.33 };
+}
+/* How the recipe renders in the engine, for previews. */
+function recipeLook(r) {
+  const tones = recipeTones(r), e = clamp((expMid(r) - 0.33) * 0.6, -0.67, 0.67);
+  if (r.mono) return { sim: r.sim, filter: r.filter, H: tones[0], S: tones[1], wc: r.wc, mg: r.mg, grain: r.grain, grainSize: r.size, sharp: r.sharp, clarity: r.clarity, exp: e, wb: 'auto' };
+  const pw = presetWT(r.wbName);
+  return { sim: r.sim, color: r.color, H: tones[0], S: tones[1], wbR: clamp(Math.round(r.R + pw[0] + pw[1]), -12, 12), wbB: clamp(Math.round(r.B - 1.25 * pw[0] + pw[1]), -12, 12), grain: r.grain, grainSize: r.size, sharp: r.sharp, clarity: r.clarity, cce: r.cce, ccb: r.ccb, exp: e, wb: 'auto' };
+}
+function matchRecipes(t) {
+  const mono = t.mode === 'bw';
+  const u = mono ? { H: t.H + SIMS.acros.H, S: t.S + SIMS.acros.S } : { color: t.color, H: t.H, S: t.S, W: t.W, T: t.T };
+  return RECIPES.filter(r => r.mono === mono).map(r => {
+    const q = recipeTaste(r), parts = [];
+    const add = (k, v, up, down) => parts.push({ k, v, up, down });
+    if (mono) {
+      add('S', (q.S - u.S) * 0.6, 'Deeper shadows', 'Lighter shadows');
+      add('H', (q.H - u.H) * 0.45, 'Brighter highlights', 'Softer highlights');
+      add('f', (q.filter === 'r') !== (t.filter === 'r') ? (t.filter === 'r' ? -1.2 : 1.2) : 0, 'Darker skies', 'Lighter skies');
+      add('wc', (q.wc - t.wc) * 0.35, 'Warmer tone', 'Cooler tone');
+    } else {
+      add('color', q.color - u.color, 'Richer color', 'More muted color');
+      add('S', (q.S - u.S) * 0.6, 'Deeper shadows', 'Lighter shadows');
+      add('H', (q.H - u.H) * 0.45, 'Brighter highlights', 'Softer highlights');
+      add('W', (q.W - u.W) * 0.5, 'Warmer', 'Cooler');
+      add('T', (q.T - u.T) * 0.25, 'More magenta', 'More green-gold');
+      add('cce', (q.cce - t.cce) * 0.3, 'Denser color', 'Lighter color');
+      add('ccb', (q.ccb - t.ccb) * 0.2, 'Deeper blues', 'Lighter blues');
+    }
+    add('exp', (q.exp - t.exp) * 0.8, 'Brighter exposure', 'Darker exposure');
+    add('grain', (q.grain - t.grain) * 0.8 + (q.grain && t.grain && q.size !== t.grainSize ? (q.size ? 0.3 : -0.3) : 0), 'Grainier', 'Cleaner');
+    add('sharp', (q.sharp - t.sharp) * 0.15, 'Crisper', 'Softer');
+    add('clarity', (q.clarity - t.clarity) * 0.1, 'More local contrast', 'Softer glow');
+    const d = parts.reduce((a, p) => a + Math.abs(p.v), 0);
+    const diffs = parts.filter(p => Math.abs(p.v) >= 0.45).sort((a, b) => Math.abs(b.v) - Math.abs(a.v)).slice(0, 3).map(p => p.v > 0 ? p.up : p.down);
+    return { r, d, pct: Math.round(100 * Math.exp(-d / 9)), diffs };
+  }).sort((a, b) => a.d - b.d);
+}
+function recipeRows(r) {
+  const g = r.grain ? ['Off', 'Weak', 'Strong'][r.grain] + ', ' + (r.size ? 'Large' : 'Small') : 'Off';
+  const tones = r.H == null ? 'n/a (DR-P)' : 'H ' + sg(r.H) + ', S ' + sg(r.S);
+  const dr = typeof r.dr === 'number' ? 'DR' + r.dr : 'DR-' + r.dr;
+  const ex = r.ex ? (r.ex[0] === r.ex[1] ? sg(r.ex[0]) : sg(+r.ex[0].toFixed(2)) + ' to ' + sg(+r.ex[1].toFixed(2))) : 'not specified';
+  if (r.mono) return [['Film simulation', SIMS[r.sim].label + (r.filter ? '+' + r.filter.toUpperCase() : '')], ['Grain', g], ['Dynamic range', dr], ['Tone', tones], ['Toning', 'WC ' + sg(r.wc) + ', MG ' + sg(r.mg)], ['Sharpness / clarity', sg(r.sharp) + ' / ' + sg(r.clarity)], ['Exposure comp.', ex]];
+  return [['Film simulation', SIMS[r.sim].label], ['Grain', g], ['Color chrome / FX blue', ['Off', 'Weak', 'Strong'][r.cce] + ' / ' + ['Off', 'Weak', 'Strong'][r.ccb]], ['White balance', r.wbName + ', ' + sg(r.R) + ' R, ' + sg(r.B) + ' B'], ['Dynamic range', dr], ['Tone', tones], ['Color', sg(r.color)], ['Sharpness / clarity', sg(r.sharp) + ' / ' + sg(r.clarity)], ['Exposure comp.', ex]];
+}
+
 /* ---------- prescription ---------- */
 function recipeName(t, c) {
   const base = { provia: 'Provia', velvia: 'Velvia', astia: 'Astia', reala: 'Reala', proneg: 'Portrait Neg', chrome: 'Chrome', cneg: 'Neg', nneg: 'Nostalgia', eterna: 'Cinema', bleach: 'Bleach', acros: 'Acros', mono: 'Mono' }[c.sim];
@@ -836,7 +976,7 @@ function chipsFor(t) {
   return out;
 }
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-let currentRx = null, thumbJob = 0;
+let currentRx = null, thumbJob = 0, matches = [], pvLook = null;
 function finish() {
   try { localStorage.setItem('x100vi-rx', JSON.stringify({ t: state.t })); } catch (e) {}
   showResult();
@@ -849,6 +989,13 @@ function showResult() {
   $('chips').innerHTML = chipsFor(t).map(c => '<span class="chip">' + esc(c) + '</span>').join('');
   $('other').textContent = t.mode === 'bw' ? 'Try the color exam' : 'Try the black and white exam';
   $('copied').hidden = true;
+  matches = matchRecipes(t).slice(0, 3);
+  pvLook = { label: 'Yours', look: rx.look };
+  $('mlist').innerHTML = matches.map((m, i) => '<article class="mcard" data-i="' + i + '"><div class="mtop"><h4>' + esc(m.r.name) + '</h4><span class="pct">' + m.pct + '% match</span></div>' +
+    '<p class="msim">' + esc(SIMS[m.r.sim].label) + '</p>' +
+    '<p class="mdiff">' + (m.diffs.length ? 'Compared with yours: ' + esc(m.diffs.join(', ').toLowerCase()) + '.' : 'Very close to your picks.') + '</p>' +
+    '<details><summary>Settings</summary><dl>' + recipeRows(m.r).map(x => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl></details>' +
+    '<div class="mact"><button class="ghost" data-prev="' + i + '">Preview</button><a href="' + m.r.url + '" target="_blank" rel="noopener">Full recipe on Fuji X Weekly &#8599;</a></div></article>').join('');
   setView('result');
   $('thumbs').innerHTML = GALLERY.map(k => '<button data-k="' + k + '" aria-label="Preview on ' + k + ' photo"><canvas width="159" height="198"></canvas></button>').join('');
   previewPhoto(GALLERY.indexOf(state.pv) >= 0 ? state.pv : 'stripes');
@@ -865,7 +1012,7 @@ function showResult() {
 async function previewPhoto(k) {
   state.pv = k;
   [...$('thumbs').children].forEach(b => b.classList.toggle('on', b.dataset.k === k));
-  await paint($('p1'), k, currentRx.look);
+  await paint($('p1'), k, pvLook.look);
   await paint($('p2'), k, look(BASE(), 'provia'));
   pvShow(1);
 }
@@ -873,11 +1020,20 @@ function pvShow(n) {
   state.pvShow = n;
   $('p1').style.visibility = n === 1 ? 'visible' : 'hidden';
   $('p2').style.visibility = n === 2 ? 'visible' : 'hidden';
-  $('pBadge').textContent = n === 1 ? 'Yours' : 'Standard';
+  $('pBadge').textContent = n === 1 ? pvLook.label : 'Standard';
   const f = $('pFrame'); f.classList.remove('flipping'); void f.offsetWidth; f.classList.add('flipping');
 }
 function rxText() {
-  return currentRx.name + ' (Fujifilm X100VI recipe)\n' + currentRx.rows.map(r => r[0] + ': ' + r[1]).join('\n');
+  return currentRx.name + ' (custom Fujifilm X100VI recipe)\n' + currentRx.rows.map(r => r[0] + ': ' + r[1]).join('\n') +
+    '\n\nClosest published recipes (Fuji X Weekly):\n' + matches.map(m => '- ' + m.r.name + ' (' + m.pct + '% match): ' + m.r.url).join('\n');
+}
+function previewRecipe(i) {
+  const m = matches[i], same = pvLook && pvLook.i === i;
+  pvLook = same ? { label: 'Yours', look: currentRx.look } : { label: m.r.name, look: recipeLook(m.r), i };
+  [...$('mlist').children].forEach(c => c.classList.toggle('on', !same && +c.dataset.i === i));
+  [...$('mlist').querySelectorAll('[data-prev]')].forEach(b => { b.textContent = (!same && +b.dataset.prev === i) ? 'Back to yours' : 'Preview'; });
+  previewPhoto(state.pv);
+  $('pFrame').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
 }
 async function copyRx() {
   const text = rxText();
@@ -926,6 +1082,7 @@ $('pFrame').onclick = () => pvShow(3 - state.pvShow);
 $('pFrame').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); pvShow(3 - state.pvShow); } };
 $('thumbs').onclick = e => { const b = e.target.closest('button'); if (b) previewPhoto(b.dataset.k); };
 $('copy').onclick = copyRx;
+$('mlist').onclick = e => { const b = e.target.closest('[data-prev]'); if (b) previewRecipe(+b.dataset.prev); };
 $('retake').onclick = () => startExam();
 $('retake2').onclick = () => startExam();
 $('other').onclick = () => startExam(state.t.mode === 'bw' ? 'color' : 'bw');
