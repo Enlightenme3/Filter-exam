@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Film Recipe Eye Exam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday game: an eye exam you take for your camera, quick and a little playful
+   IDEA the optometrist's phoropter ("better with 1, or 2?") and the Rx pad you walk out with
+   PICTURE the photo itself in a black lens housing, a big lens numeral flipping on it
+   COLOUR exam-room charcoal (a neutral surround for judging colour), paper white, duochrome red
+   TYPE Archivo expanded black for numerals and titles, Archivo for text
+   LAYOUT phone: bar, question, photo filling the middle, lens buttons in the thumb zone; wide: photo left, panel right */
+:root{color-scheme:dark;--bg:#141414;--bg2:#1c1c1c;--bg3:#272727;--ink:#f2eee7;--mute:#a49f96;--line:#323232;--red:#ef4b2e;--red2:#ff8466;--paper:#f4f0e6;--pink:#1a1a1a;--rule:#d8d0bf}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,.frame:focus-visible{outline:3px solid var(--red2);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3{margin:0;font-stretch:125%;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+.btn{min-height:50px;padding:0 24px;border-radius:25px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:17px}
+.btn:active{transform:scale(.98)}
+.ghost{min-height:46px;padding:0 20px;border-radius:23px;border:1px solid var(--line);background:var(--bg2);font-weight:600}
+.frame{position:relative;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 8px #0a0a0a,0 0 0 9px #3d3d3d,0 24px 50px rgba(0,0,0,.55);touch-action:manipulation;cursor:pointer;user-select:none;-webkit-user-select:none}
+.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.badge{position:absolute;left:12px;top:12px;min-width:56px;height:56px;padding:0 14px;border-radius:28px;background:rgba(8,8,8,.84);display:grid;place-items:center;font-stretch:125%;font-weight:900;font-size:28px;line-height:1;box-shadow:inset 0 0 0 2px #5a5a5a;pointer-events:none}
+.badge.word{font-size:15px;font-weight:800;letter-spacing:.01em}
+.flipping .badge{animation:tick .18s ease-out}
+@keyframes tick{from{transform:rotate(-24deg) scale(.86)}to{transform:none}}
+.tap{position:absolute;right:12px;bottom:12px;padding:6px 12px;border-radius:16px;background:rgba(8,8,8,.7);font-size:13px;color:#ddd;pointer-events:none}
+
+/* intro */
+#intro{min-height:100%;max-width:1240px;margin:0 auto;padding:28px max(16px,5vw) 36px;display:grid;gap:22px;align-content:start}
+.mark{font-stretch:125%;font-weight:900;font-size:clamp(68px,14vw,136px);line-height:.86;letter-spacing:-.045em}
+.mark i{font-style:normal;color:var(--red)}
+.lede{font-size:18px;max-width:30em;margin-top:14px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:15px;margin-top:14px}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
+.last{color:var(--mute);font-size:15px}
+.last button{background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.iframe-wrap{display:grid;place-items:center;padding:10px}
+.ifr{width:min(100%,calc(52vh * .8));aspect-ratio:794/992}
+@media(min-width:820px){#intro{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:56px;min-height:100%;align-content:center}.ifr{width:min(100%,calc(78vh * .8))}}
+
+/* exam */
+#exam{height:100%;min-height:560px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;grid-template-areas:"top" "q" "stage" "ctl"}
+.top{grid-area:top;display:flex;align-items:center;gap:12px;padding:10px 16px 6px}
+.back{background:none;border:0;padding:8px 4px;min-height:44px;color:var(--mute);font-weight:600}
+.bar{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.count{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap}
+.side{display:contents}
+.q{grid-area:q;padding:2px 16px 14px}
+.lensname{color:var(--red2);font-weight:700;font-size:14px}
+.qtext{font-size:20px;font-weight:650;line-height:1.22;margin-top:2px;text-wrap:balance}
+.stage{grid-area:stage;display:grid;place-items:center;padding:4px 16px;min-height:0;overflow:hidden}
+.reveal{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.88) 45%);transform:translateY(102%);transition:transform .22s ease-out;pointer-events:none}
+.reveal.on{transform:none}
+.revealing .tap{opacity:0}
+.tap{transition:opacity .15s}
+.reveal b{display:block;font-stretch:112%;font-size:21px;line-height:1.15}
+.reveal span{color:#d8d3ca;font-size:15px}
+.ctl{grid-area:ctl;padding:12px 16px 16px}
+.answers{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center;gap:10px}
+.lens{width:78px;height:78px;border-radius:50%;border:0;background:radial-gradient(circle at 50% 32%,#2e2e2e,#0c0c0c 72%);box-shadow:inset 0 0 0 3px #4c4c4c,inset 0 0 0 8px #0a0a0a,0 8px 18px rgba(0,0,0,.55);font-stretch:125%;font-weight:900;font-size:34px;line-height:1;transition:box-shadow .15s}
+.lens.on{box-shadow:inset 0 0 0 3px var(--red),inset 0 0 0 8px #0a0a0a,0 8px 18px rgba(0,0,0,.55)}
+.lens:active{transform:scale(.95)}
+.same{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);font-weight:600;font-size:15px}
+.ask{text-align:center;color:var(--mute);font-size:14px;margin-bottom:10px}
+@media(min-width:820px){
+  #exam{grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"top top" "stage side"}
+  .top{padding:14px 28px 10px}
+  .side{display:flex;grid-area:side;flex-direction:column;justify-content:center;gap:28px;padding:0 36px 40px 8px}
+  .q{padding:0}.qtext{font-size:26px}
+  .ctl{padding:0}
+  .stage{padding:16px 28px 36px}
+}
+
+/* result */
+#result{max-width:1240px;margin:0 auto;padding:26px max(16px,5vw) 48px}
+.rtitle{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.kicker{color:var(--red2);font-weight:700;font-size:15px}
+.rname{font-size:clamp(40px,7vw,64px);margin-top:4px}
+@media(max-width:600px){#retake2{display:none}}
+.rgrid{display:grid;gap:30px;margin-top:24px}
+@media(min-width:900px){.rgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.pv{display:grid;gap:14px;justify-items:center}
+.pframe{width:min(100%,calc(60vh * .8));aspect-ratio:794/992}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;max-width:100%}
+.thumbs button{flex:none;width:58px;aspect-ratio:794/992;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#000}
+.thumbs button.on{border-color:var(--red)}
+.thumbs canvas{width:100%;height:100%;display:block}
+.pvnote{color:var(--mute);font-size:14px;text-align:center}
+.rx{background:var(--paper);color:var(--pink);border-radius:4px;padding:22px 22px 16px;box-shadow:0 22px 44px rgba(0,0,0,.5)}
+.rxhead{display:flex;align-items:center;gap:14px;border-bottom:2.5px solid var(--pink);padding-bottom:12px}
+.rxsym{font-stretch:125%;font-weight:900;font-size:44px;line-height:.8;color:var(--red)}
+.rxsym sub{font-size:.55em;vertical-align:-.1em}
+.rxhead p{font-size:14px;line-height:1.3;color:#5c564d}
+.rxhead strong{display:block;color:var(--pink);font-size:17px}
+.rxrows{margin:4px 0 0}
+.rxrow{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.rxrow span{font-size:15px}
+.rxrow b{text-align:right;font-variant-numeric:tabular-nums;font-weight:750}
+.rxrow small{grid-column:1/-1;color:#6a645a;font-size:13px;line-height:1.35;margin-top:2px}
+.rxfoot{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.rxfoot .btn{background:var(--pink)}
+.copied{align-self:center;font-size:14px;color:#4b7a3a;font-weight:600}
+.more{display:grid;gap:30px;margin-top:40px}
+@media(min-width:900px){.more{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.more h3{font-size:24px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:7px 13px;border-radius:18px;background:var(--bg3);font-size:15px}
+ol.steps{margin:0;padding-left:1.3em;display:grid;gap:10px}
+ol.steps li{padding-left:4px}
+ol.steps li::marker{color:var(--red2);font-weight:800}
+.again{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.fine{color:var(--mute);font-size:13px;margin-top:36px;border-top:1px solid var(--line);padding-top:16px;max-width:60em}
+.fine a{color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.flipping .badge{animation:none}.reveal,.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<section id="intro">
+  <div>
+    <h1 class="mark">1 or <i>2</i>?</h1>
+    <p class="lede">An eye exam for your X100VI. You see the same photo through two lenses, tap to flip between them, and pick the one you like. You walk out with a film recipe written as a prescription.</p>
+    <div class="facts"><span>About 16 flips</span><span>3 minutes</span><span>No wrong answers</span></div>
+    <div class="go">
+      <button class="btn" id="start">Start the exam</button>
+      <p class="last" id="last" hidden>Last time: <button id="lastBtn"></button></p>
+    </div>
+  </div>
+  <div class="iframe-wrap">
+    <div class="frame ifr" id="demoFrame" role="img" aria-label="The same street photo flipping between two looks">
+      <canvas id="d1" width="794" height="992"></canvas>
+      <canvas id="d2" width="794" height="992"></canvas>
+      <div class="badge" id="dBadge">1</div>
+    </div>
+  </div>
+</section>
+
+<section id="exam" hidden>
+  <div class="top">
+    <button class="back" id="back" aria-label="Go back one flip">&larr; Back</button>
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <span class="count" id="count">1 / 16</span>
+  </div>
+  <div class="stage" id="stage">
+    <div class="frame" id="frame" tabindex="0" role="button" aria-label="Photo. Tap to flip between lens 1 and lens 2">
+      <canvas id="c1" width="794" height="992"></canvas>
+      <canvas id="c2" width="794" height="992"></canvas>
+      <div class="badge" id="badge">1</div>
+      <div class="tap" id="tapHint">Tap to flip</div>
+      <div class="reveal" id="reveal" aria-live="polite"><b id="rvA"></b><span id="rvB"></span></div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="q">
+      <p class="lensname" id="lensName">First lens</p>
+      <h2 class="qtext" id="qText">Color, or black and white?</h2>
+    </div>
+    <div class="ctl">
+      <p class="ask">Which is better?</p>
+      <div class="answers">
+        <button class="lens on" id="a1" aria-label="Lens 1 is better">1</button>
+        <button class="same" id="a0">Same</button>
+        <button class="lens" id="a2" aria-label="Lens 2 is better">2</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="rtitle">
+    <div>
+      <p class="kicker">Your prescription</p>
+      <h2 class="rname" id="rName">Golden Neg</h2>
+    </div>
+    <button class="ghost" id="retake2">Retake the exam</button>
+  </div>
+  <div class="rgrid">
+    <div class="pv">
+      <div class="frame pframe" id="pFrame" tabindex="0" role="button" aria-label="Preview. Tap to compare your recipe with the camera's standard look">
+        <canvas id="p1" width="794" height="992"></canvas>
+        <canvas id="p2" width="794" height="992"></canvas>
+        <div class="badge word" id="pBadge">Yours</div>
+        <div class="tap">Tap to compare</div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+      <p class="pvnote">Tap the photo to flip between your recipe and the camera's out-of-box Provia.</p>
+    </div>
+    <div class="rx" id="rxCard">
+      <div class="rxhead">
+        <div class="rxsym" aria-hidden="true">R<sub>x</sub></div>
+        <p><strong id="rxName">Golden Neg</strong>Fujifilm X100VI film recipe</p>
+      </div>
+      <div class="rxrows" id="rxRows"></div>
+      <div class="rxfoot">
+        <button class="btn" id="copy">Copy recipe</button>
+        <span class="copied" id="copied" hidden>Copied</span>
+      </div>
+    </div>
+  </div>
+  <div class="more">
+    <div>
+      <h3>What your eyes picked</h3>
+      <div class="chips" id="chips"></div>
+      <div class="again">
+        <button class="btn" id="retake">Retake the exam</button>
+        <button class="ghost" id="other">Try the black and white exam</button>
+      </div>
+    </div>
+    <div>
+      <h3>Put it on the camera</h3>
+      <ol class="steps">
+        <li>Press <b>Q</b>, then press and hold <b>Q</b> again. That jumps to Edit/Save Custom Setting (also under the I.Q. menu).</li>
+        <li>Pick an empty slot, C1 to C7, choose Edit/Check and enter each line of the prescription. Name it with Edit Custom Name.</li>
+        <li>In the I.Q. menu, set Auto Update Custom Setting to Disable, so changes you make while shooting don't drift the recipe.</li>
+        <li>ISO and exposure compensation live on the dials. Use Auto ISO with the minimum shown, and nudge exposure as the card says.</li>
+        <li>Shoot a week with it. If it's close but not quite, retake the exam and it will start you fresh.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="fine">The flips are simulations of how each setting moves a picture, made in your browser from sample photos. They show direction and feel, not exact in-camera output, and grain is exaggerated so you can see it; on the X100VI's 40MP files it's finer. Photos from Unsplash by Robert Bye, Eugenia Pan&rsquo;kiv, &Scaron;tefan &Scaron;tefan&ccaron;&iacute;k, Aleksey Cherenkevich, Omid Armin, Ilham Ramadhan and Harry Gillen.</p>
+</section>
+
+<script>
+/* Look engine: approximates how X100VI JPEG settings move a picture.
+   Works on RGBA buffers so the same code runs in the page and in Node. */
+var RXEngine = (function () {
+  'use strict';
+  var D2R = Math.PI / 180;
+
+  function toLin(c) { return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }
+  function toSrgb(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055; }
+  function smooth(e0, e1, x) { var t = (x - e0) / (e1 - e0); t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+  function hueDiff(a, b) { var d = a - b; return d - 360 * Math.round(d / 360); }
+
+  function lin2lab(r, g, b, o) {
+    var l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    var m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    var s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    o[0] = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+    o[1] = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+    o[2] = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+  }
+  function lab2lin(L, a, b, o) {
+    var l = L + 0.3963377774 * a + 0.2158037573 * b;
+    var m = L - 0.1055613458 * a - 0.0638541728 * b;
+    var s = L - 0.0894841775 * a - 1.2914855480 * b;
+    l = l * l * l; m = m * m * m; s = s * s * s;
+    o[0] = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+    o[1] = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+    o[2] = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+  }
+  function inGamut(o) { return o[0] > -1e-4 && o[1] > -1e-4 && o[2] > -1e-4 && o[0] < 1.0001 && o[1] < 1.0001 && o[2] < 1.0001; }
+  // Oklab -> sRGB, pulling chroma in (keeping lightness and hue) when a colour falls outside sRGB.
+  function lab2srgb(L, a, b, o) {
+    L = L < 0 ? 0 : L > 1 ? 1 : L;
+    lab2lin(L, a, b, o);
+    if (!inGamut(o)) {
+      var lo = 0, hi = 1;
+      for (var k = 0; k < 8; k++) { var mid = (lo + hi) / 2; lab2lin(L, a * mid, b * mid, o); if (inGamut(o)) lo = mid; else hi = mid; }
+      lab2lin(L, a * lo, b * lo, o);
+    }
+    o[0] = toSrgb(o[0]); o[1] = toSrgb(o[1]); o[2] = toSrgb(o[2]);
+  }
+
+  // Hue anchor: [hue in Oklab degrees, width, hue shift, chroma multiplier, lightness shift]
+  function A(h, w, dh, cm, dl) { return { h: h, w: w, dh: dh, cm: cm, dl: dl }; }
+
+  // Approximations of each film simulation, relative to Provia.
+  // H/S: built-in tone, in tone-curve units. warm: built-in warmth, in WB-shift units. split: [shadow a, shadow b, highlight a, highlight b].
+  var SIMS = {
+    provia: { label: 'PROVIA/STANDARD', short: 'Provia', kind: 'clean', sat: 1, H: 0, S: 0, warm: 0, anchors: [],
+      blurb: 'Fuji’s neutral default: true-to-life color, moderate contrast.' },
+    velvia: { label: 'Velvia/VIVID', short: 'Velvia', kind: 'clean', sat: 1.34, H: 0.5, S: 1.5, warm: 0.3,
+      anchors: [A(25, 22, -4, 1.05, 0), A(140, 30, 0, 1.1, -0.02), A(255, 30, 5, 1.08, -0.035), A(335, 30, 0, 1.1, 0)],
+      blurb: 'Big, saturated slide-film color with deep skies and punchy greens.' },
+    astia: { label: 'ASTIA/SOFT', short: 'Astia', kind: 'clean', sat: 1.1, H: -1, S: 0.5, warm: 0.2,
+      anchors: [A(52, 22, 3, 0.94, 0.012), A(252, 30, -3, 0.95, 0.02), A(140, 30, 0, 1.05, 0)],
+      blurb: 'Soft highlights and flattering skin, with color that still pops.' },
+    reala: { label: 'REALA ACE', short: 'Reala', kind: 'clean', sat: 1.06, H: 0.5, S: 1, warm: 0,
+      anchors: [A(140, 30, 3, 1, 0), A(255, 30, -3, 1.04, -0.01), A(27, 22, 0, 1.04, 0)],
+      blurb: 'Faithful, clean color with a firmer, negative-film tonality.' },
+    proneg: { label: 'PRO Neg. Std', short: 'Pro Neg', kind: 'clean', sat: 0.84, H: -1, S: -1.5, warm: 0.3,
+      anchors: [A(50, 22, 2, 0.92, 0.012), A(140, 30, 0, 0.88, 0), A(255, 30, 0, 0.88, 0.01)],
+      blurb: 'Gentle portrait-studio film: low contrast, soft natural skin.' },
+    chrome: { label: 'CLASSIC CHROME', short: 'Chrome', kind: 'film', sat: 0.74, H: -0.5, S: 1.5, warm: 0,
+      anchors: [A(27, 22, 5, 0.9, 0), A(55, 20, 0, 0.93, 0), A(102, 25, -7, 0.78, 0), A(140, 30, -12, 0.72, -0.02), A(205, 30, -4, 0.85, 0), A(255, 30, -12, 0.82, -0.035)],
+      split: [-0.004, -0.004, 0.002, 0.006],
+      blurb: 'Muted documentary color: hard shadows, olive greens, teal skies.' },
+    cneg: { label: 'CLASSIC Neg.', short: 'Classic Neg', kind: 'film', sat: 0.86, H: 0.5, S: 2, warm: 0.6,
+      anchors: [A(20, 22, -9, 1.02, -0.01), A(52, 20, -5, 0.95, 0), A(102, 25, 9, 1, 0), A(140, 30, 11, 0.84, -0.02), A(255, 30, -14, 0.86, -0.02)],
+      split: [-0.010, -0.005, -0.003, 0.016],
+      blurb: 'Drugstore color-negative film: hard contrast, teal shadows, warm highlights.' },
+    nneg: { label: 'NOSTALGIC Neg.', short: 'Nostalgic Neg', kind: 'film', sat: 1, H: -0.5, S: -0.5, warm: 1.4, shadowSat: 1.12,
+      anchors: [A(27, 22, 4, 1.08, 0), A(140, 30, -5, 0.94, 0), A(255, 30, -7, 0.9, 0.01)],
+      split: [0, 0, 0.007, 0.022],
+      blurb: '1970s print film: amber highlights, rich soft shadows.' },
+    eterna: { label: 'ETERNA/CINEMA', short: 'Eterna', kind: 'film', sat: 0.64, H: -2, S: -2, lift: 0.015, warm: -0.4,
+      anchors: [A(140, 30, 7, 0.85, 0), A(52, 22, 0, 0.9, 0), A(255, 30, 0, 0.9, 0)],
+      split: [-0.006, -0.008, 0.001, 0.004],
+      blurb: 'Motion-picture stock: flat, quiet, cinematic.' },
+    bleach: { label: 'ETERNA BLEACH BYPASS', short: 'Bleach Bypass', kind: 'film', sat: 0.4, H: 1.5, S: 3, warm: -0.3, anchors: [],
+      split: [-0.002, -0.004, 0, 0],
+      blurb: 'Silvery, desaturated and hard. A war-movie look.' },
+    acros: { label: 'ACROS', short: 'Acros', kind: 'mono', mono: true, H: 0.5, S: 1.5,
+      blurb: 'Fuji’s best black and white: deep blacks, smooth tones.' },
+    mono: { label: 'MONOCHROME', short: 'Monochrome', kind: 'mono', mono: true, H: 0, S: 0,
+      blurb: 'Plain black and white with gentle contrast.' }
+  };
+  var FILTERS = { '': [0.25, 0.65, 0.10], ye: [0.42, 0.55, 0.03], r: [0.82, 0.18, 0.0], g: [0.10, 0.85, 0.05] };
+
+  function shoulder(x) { var k = 0.78; return x <= k ? x : k + (1 - k) * Math.tanh((x - k) / (1 - k)); }
+
+  // Build the per-colour transform for one set of settings.
+  function makePipe(s, scene) {
+    var sim = SIMS[s.sim] || SIMS.provia;
+    var gr = 1, gb = 1;
+    if (scene === 'tungsten' && s.wb === 'daylight') { gr *= 1.22; gb *= 0.66; }
+    gr *= Math.pow(2, 0.05 * (s.wbR || 0)); gb *= Math.pow(2, 0.05 * (s.wbB || 0));
+    var nrm = 1 / (0.2126 * gr + 0.7152 + 0.0722 * gb);
+    gr *= nrm; var gg = nrm; gb *= nrm;
+    var ex = Math.pow(2, s.exp || 0);
+    var Ht = (sim.H || 0) + (s.H || 0), St = (sim.S || 0) + (s.S || 0), lift = sim.lift || 0;
+    var N = 1024, curve = new Float32Array(N + 1), prev = 0;
+    for (var i = 0; i <= N; i++) {
+      var L = i / N, y = L;
+      var tH = (L - 0.4) / 0.6; if (tH > 0 && tH < 1) y += 0.034 * Ht * Math.sin(Math.PI * tH);
+      var tS = L / 0.62; if (tS > 0 && tS < 1) y -= 0.034 * St * Math.sin(Math.PI * tS);
+      y = lift + (1 - lift) * y;
+      y = y < 0 ? 0 : y > 1 ? 1 : y;
+      if (y < prev) y = prev;
+      prev = y; curve[i] = y;
+    }
+    function tone(L) { if (L <= 0) return curve[0]; if (L >= 1) return curve[N]; var f = L * N, j = f | 0, t = f - j; return curve[j] + (curve[j + 1] - curve[j]) * t; }
+    var t3 = [0, 0, 0];
+
+    if (sim.mono) {
+      var fw = FILTERS[s.filter || ''] || FILTERS[''];
+      var wc = s.wc || 0, mg = s.mg || 0;
+      return function (r, g, b, o) {
+        var R = toLin(r) * ex, G = toLin(g) * ex, B = toLin(b) * ex;
+        if (ex > 1) { R = shoulder(R); G = shoulder(G); B = shoulder(B); }
+        var Y = fw[0] * R + fw[1] * G + fw[2] * B; Y = Y < 0 ? 0 : Y;
+        var Lt = tone(Math.cbrt(Y));
+        var wt = smooth(0.02, 0.3, Lt) * (1 - 0.6 * smooth(0.85, 1, Lt));
+        lab2srgb(Lt, (0.0012 * wc + 0.0045 * mg) * wt, 0.0045 * wc * wt, o);
+      };
+    }
+
+    var anchors = sim.anchors || [], sp = sim.split, shSat = sim.shadowSat || 1;
+    var satMul = (sim.sat || 1) * (1 + 0.12 * (s.color || 0));
+    var cce = s.cce || 0, ccb = s.ccb || 0;
+    return function (r, g, b, o) {
+      var R = toLin(r) * gr * ex, G = toLin(g) * gg * ex, B = toLin(b) * gb * ex;
+      if (ex > 1) { R = shoulder(R); G = shoulder(G); B = shoulder(B); }
+      lin2lab(R, G, B, t3);
+      var L = t3[0], a = t3[1], bb = t3[2];
+      var C = Math.sqrt(a * a + bb * bb), h = Math.atan2(bb, a) / D2R;
+      var cw = smooth(0.015, 0.07, C), dh = 0, cm = 1, dl = 0;
+      for (var k = 0; k < anchors.length; k++) {
+        var an = anchors[k], d = hueDiff(h, an.h) / an.w, w = Math.exp(-0.5 * d * d) * cw;
+        dh += an.dh * w; cm *= 1 + (an.cm - 1) * w; dl += an.dl * w;
+      }
+      h += dh; C *= cm * satMul;
+      if (cce) { var kc = smooth(0.07, 0.19, C); dl -= 0.028 * cce * kc; C *= 1 + 0.04 * cce * kc; }
+      if (ccb) { var db = hueDiff(h, 255) / 35, wb2 = Math.exp(-0.5 * db * db) * smooth(0.02, 0.09, C); dl -= 0.03 * ccb * wb2; C *= 1 + 0.07 * ccb * wb2; }
+      L += dl * Math.min(1, L * 3);
+      var Lt = tone(L);
+      if (shSat !== 1) C *= 1 + (shSat - 1) * (1 - smooth(0.25, 0.7, Lt));
+      a = C * Math.cos(h * D2R); bb = C * Math.sin(h * D2R);
+      if (sp) {
+        var ws = (1 - smooth(0.15, 0.7, Lt)) * smooth(0, 0.12, Lt), wh = smooth(0.45, 0.95, Lt);
+        a += sp[0] * ws + sp[2] * wh; bb += sp[1] * ws + sp[3] * wh;
+      }
+      lab2srgb(Lt, a, bb, o);
+    };
+  }
+
+  var LN = 33, lutCache = new Map();
+  function getLUT(s, scene) {
+    var key = JSON.stringify([s.sim, s.filter, s.color, s.H, s.S, s.wbR, s.wbB, s.wb, s.exp, s.cce, s.ccb, s.wc, s.mg, scene]);
+    var hit = lutCache.get(key);
+    if (hit) return hit;
+    var pipe = makePipe(s, scene), lut = new Float32Array(LN * LN * LN * 3), o = [0, 0, 0], p = 0;
+    for (var bi = 0; bi < LN; bi++) for (var gi = 0; gi < LN; gi++) for (var ri = 0; ri < LN; ri++) {
+      pipe(ri / (LN - 1), gi / (LN - 1), bi / (LN - 1), o);
+      lut[p++] = o[0]; lut[p++] = o[1]; lut[p++] = o[2];
+    }
+    if (lutCache.size > 16) lutCache.delete(lutCache.keys().next().value);
+    lutCache.set(key, lut);
+    return lut;
+  }
+
+  // Separable box blur, repeated passes approximate a gaussian.
+  function boxBlur(src, w, h, r, passes) {
+    var a = Float32Array.from(src), b = new Float32Array(src.length), inv = 1 / (2 * r + 1);
+    for (var pss = 0; pss < passes; pss++) {
+      for (var y = 0; y < h; y++) {
+        var row = y * w, acc = 0;
+        for (var x = -r; x <= r; x++) acc += a[row + Math.min(w - 1, Math.max(0, x))];
+        for (x = 0; x < w; x++) {
+          b[row + x] = acc * inv;
+          acc += a[row + Math.min(w - 1, x + r + 1)] - a[row + Math.max(0, x - r)];
+        }
+      }
+      for (x = 0; x < w; x++) {
+        acc = 0;
+        for (y = -r; y <= r; y++) acc += b[Math.min(h - 1, Math.max(0, y)) * w + x];
+        for (y = 0; y < h; y++) {
+          a[y * w + x] = acc * inv;
+          acc += b[Math.min(h - 1, y + r + 1) * w + x] - b[Math.max(0, y - r) * w + x];
+        }
+      }
+    }
+    return a;
+  }
+  function normalize(arr) {
+    var s = 0, n = arr.length, i;
+    for (i = 0; i < n; i++) s += arr[i] * arr[i];
+    var k = 1 / Math.sqrt(s / n || 1);
+    for (i = 0; i < n; i++) arr[i] *= k;
+    return arr;
+  }
+
+  function prepare(img) {
+    var w = img.width, h = img.height, n = w * h, src = img.data, Y = new Float32Array(n);
+    for (var p = 0, q = 0; p < n; p++, q += 4) Y[p] = (0.2126 * src[q] + 0.7152 * src[q + 1] + 0.0722 * src[q + 2]) / 255;
+    var b1 = boxBlur(Y, w, h, 1, 2), b2 = boxBlur(Y, w, h, Math.max(4, Math.round(w / 70)), 3);
+    var fine = new Float32Array(n), coarse = new Float32Array(n);
+    for (p = 0; p < n; p++) { fine[p] = Y[p] - b1[p]; coarse[p] = Y[p] - b2[p]; }
+    return { w: w, h: h, src: src, fine: fine, coarse: coarse };
+  }
+
+  var noiseCache = {};
+  function getNoise(w, h) {
+    var key = w + 'x' + h;
+    if (noiseCache[key]) return noiseCache[key];
+    var seed = 20240221;
+    function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    var n = w * h, white = new Float32Array(n), i;
+    for (i = 0; i < n; i++) white[i] = rnd() + rnd() + rnd() - 1.5;
+    var small = normalize(boxBlur(white, w, h, 1, 1));
+    for (i = 0; i < n; i++) small[i] = 0.55 * small[i] + 0.45 * white[i] * 2;
+    normalize(small);
+    var hw = Math.ceil(w / 2.4), hh = Math.ceil(h / 2.4), lo = new Float32Array(hw * hh);
+    for (i = 0; i < lo.length; i++) lo[i] = rnd() + rnd() + rnd() - 1.5;
+    var large = new Float32Array(n);
+    for (var y = 0; y < h; y++) {
+      var fy = Math.min(hh - 1.001, y / 2.4), y0 = fy | 0, ty = fy - y0;
+      for (var x = 0; x < w; x++) {
+        var fx = Math.min(hw - 1.001, x / 2.4), x0 = fx | 0, tx = fx - x0, j = y0 * hw + x0;
+        large[y * w + x] = (lo[j] * (1 - tx) + lo[j + 1] * tx) * (1 - ty) + (lo[j + hw] * (1 - tx) + lo[j + hw + 1] * tx) * ty;
+      }
+    }
+    large = normalize(boxBlur(large, w, h, 1, 1));
+    for (i = 0; i < n; i++) large[i] = 0.85 * large[i] + 0.15 * small[i];
+    normalize(large);
+    return (noiseCache[key] = { small: small, large: large });
+  }
+
+  var IDX = new Int32Array(256), FR = new Float32Array(256);
+  for (var v = 0; v < 256; v++) { var f = v * (LN - 1) / 255, i0 = Math.min(LN - 2, Math.floor(f)); IDX[v] = i0; FR[v] = f - i0; }
+
+  // Render one look of a prepared photo into an RGBA buffer.
+  function render(prep, s, scene, out) {
+    var lut = getLUT(s, scene), src = prep.src, n = prep.w * prep.h;
+    var sx = 3, sy = 3 * LN, sz = 3 * LN * LN;
+    var shp = s.sharp || 0, sa = shp > 0 ? 0.26 * shp : 0.13 * shp;
+    var ca = 0.08 * (s.clarity || 0);
+    var gAmp = s.grain === 2 ? 0.044 : s.grain === 1 ? 0.024 : 0;
+    var nz = gAmp ? getNoise(prep.w, prep.h)[s.grainSize ? 'large' : 'small'] : null;
+    if (s.grainSize && gAmp) gAmp *= 0.92;
+    var fine = prep.fine, coarse = prep.coarse, spatial = sa !== 0 || ca !== 0 || gAmp !== 0;
+    for (var p = 0, q = 0; p < n; p++, q += 4) {
+      var r = src[q], g = src[q + 1], b = src[q + 2];
+      var ir = IDX[r], ig = IDX[g], ib = IDX[b], tr = FR[r], tg = FR[g], tb = FR[b];
+      var base = ib * sz + ig * sy + ir * sx;
+      var c000 = base, c100 = base + sx, c010 = base + sy, c110 = base + sy + sx;
+      var c001 = base + sz, c101 = base + sz + sx, c011 = base + sz + sy, c111 = base + sz + sy + sx;
+      var w000 = (1 - tr) * (1 - tg) * (1 - tb), w100 = tr * (1 - tg) * (1 - tb), w010 = (1 - tr) * tg * (1 - tb), w110 = tr * tg * (1 - tb);
+      var w001 = (1 - tr) * (1 - tg) * tb, w101 = tr * (1 - tg) * tb, w011 = (1 - tr) * tg * tb, w111 = tr * tg * tb;
+      var R = lut[c000] * w000 + lut[c100] * w100 + lut[c010] * w010 + lut[c110] * w110 + lut[c001] * w001 + lut[c101] * w101 + lut[c011] * w011 + lut[c111] * w111;
+      var G = lut[c000 + 1] * w000 + lut[c100 + 1] * w100 + lut[c010 + 1] * w010 + lut[c110 + 1] * w110 + lut[c001 + 1] * w001 + lut[c101 + 1] * w101 + lut[c011 + 1] * w011 + lut[c111 + 1] * w111;
+      var B = lut[c000 + 2] * w000 + lut[c100 + 2] * w100 + lut[c010 + 2] * w010 + lut[c110 + 2] * w110 + lut[c001 + 2] * w001 + lut[c101 + 2] * w101 + lut[c011 + 2] * w011 + lut[c111 + 2] * w111;
+      if (spatial) {
+        var yy = 0.2126 * R + 0.7152 * G + 0.0722 * B, mid = 4 * yy * (1 - yy);
+        var d = sa * fine[p] + ca * coarse[p] * mid;
+        if (gAmp) d += gAmp * nz[p] * (0.28 + 0.72 * mid);
+        R += d; G += d; B += d;
+      }
+      out[q] = R * 255 + 0.5; out[q + 1] = G * 255 + 0.5; out[q + 2] = B * 255 + 0.5; out[q + 3] = 255;
+    }
+    return out;
+  }
+
+  return { SIMS: SIMS, FILTERS: FILTERS, prepare: prepare, render: render, getLUT: getLUT, makePipe: makePipe };
+})();
+if (typeof module !== 'undefined') module.exports = RXEngine;
+
+</script>
+<script>
+{
+const E = RXEngine, SIMS = E.SIMS;
+const W0 = 794, H0 = 992;
+const PHOTOS = {
+  street: { src: 'img/street.jpg', scene: 'day' },
+  flowers: { src: 'img/flowers.jpg', scene: 'day' },
+  stripes: { src: 'img/stripes.jpg', scene: 'day' },
+  cafe: { src: 'img/cafe.jpg', scene: 'day' },
+  sweater: { src: 'img/sweater.jpg', scene: 'day' },
+  coast: { src: 'img/coast.jpg', scene: 'day' },
+  night: { src: 'img/night.jpg', scene: 'tungsten' }
+};
+const GALLERY = ['stripes', 'street', 'flowers', 'night', 'coast', 'cafe', 'sweater'];
+const $ = s => document.getElementById(s);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const half = v => Math.round(v * 2) / 2;
+const MINUS = '−';
+const sg = v => v > 0 ? '+' + v : v < 0 ? MINUS + Math.abs(v) : '0';
+const clone = o => JSON.parse(JSON.stringify(o));
+const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const frameTick = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+
+const BASE = () => ({ mode: 'color', sim: 'provia', color: 0, H: 0, S: 0, W: 0, T: 0, exp: 0, grain: 0, grainSize: 0, gs: 0, sharp: 0, clarity: 0, cce: 0, ccb: 0, wb: 'auto', filter: '', wc: 0, cands: null });
+
+/* ---------- from the exam's choices to camera settings ---------- */
+function comp(t, key) {
+  const s = SIMS[key];
+  if (s.mono) return { sim: key, filter: t.filter, H: clamp(half(t.H), -2, 4), S: clamp(half(t.S), -2, 4), wc: t.wc, mg: 0, color: 0, wbR: 0, wbB: 0 };
+  const W = t.W - (s.warm || 0);
+  return {
+    sim: key,
+    color: clamp(Math.round(t.color - (s.sat - 1) / 0.12), -4, 4),
+    H: clamp(half(t.H - s.H), -2, 4),
+    S: clamp(half(t.S - s.S), -2, 4),
+    wbR: clamp(Math.round(W + t.T), -9, 9),
+    wbB: clamp(Math.round(-1.25 * W + t.T), -9, 9)
+  };
+}
+function look(t, key) {
+  const k = key || t.sim, mono = SIMS[k].mono;
+  return Object.assign(comp(t, k), { exp: t.exp, grain: t.grain, grainSize: t.grainSize, sharp: t.sharp, clarity: t.clarity, cce: mono ? 0 : t.cce, ccb: mono ? 0 : t.ccb, wb: t.wb });
+}
+// Rank film simulations by how little you'd have to fight them to reach the look you picked.
+function candidates(t) {
+  const keys = ['provia', 'velvia', 'astia', 'reala', 'proneg', 'chrome', 'cneg', 'nneg', 'eterna', 'bleach'];
+  const r = keys.map(k => {
+    const s = SIMS[k], dc = t.color - (s.sat - 1) / 0.12, dH = t.H - s.H, dS = t.S - s.S, dW = t.W - (s.warm || 0);
+    const over = Math.max(0, Math.abs(dc) - 4) + Math.max(0, dH - 4, -2 - dH) + Math.max(0, dS - 4, -2 - dS);
+    const niche = k === 'bleach' ? 0.9 : k === 'eterna' ? 0.3 : 0;
+    return { k, kind: s.kind, cost: Math.abs(dc) + 0.6 * Math.abs(dS) + 0.45 * Math.abs(dH) + 0.35 * Math.abs(dW) + 3 * over + niche };
+  }).sort((a, b) => a.cost - b.cost);
+  const picks = [r.find(x => x.kind === 'clean'), r.find(x => x.kind === 'film')].sort((a, b) => a.cost - b.cost);
+  const third = r.find(x => picks.indexOf(x) < 0);
+  return [picks[0].k, picks[1].k, third.k];
+}
+
+const lvl = v => ['Off', 'Weak', 'Strong'][v] || 'Off';
+const grainTxt = t => t.grain ? lvl(t.grain) + ', ' + (t.grainSize ? 'Large' : 'Small') : 'Off';
+const wbShort = c => sg(c.wbR) + ' Red, ' + sg(c.wbB) + ' Blue';
+
+/* ---------- the lenses ---------- */
+const STEPS = {
+  mode: { lens: 'First lens', photo: 'street', q: 'Color, or black and white?', same: 'Not sure',
+    opts: () => ({ a: { mode: 'color', sim: 'provia' }, b: { mode: 'bw', sim: 'acros' }, same: { mode: 'color', sim: 'provia' } }),
+    say: t => t.mode === 'bw' ? ['Black and white', 'ACROS it is. Now the tones.'] : ['Color', 'Good. Now let’s dial it in.'] },
+  color1: { lens: 'Color', photo: 'flowers', q: 'Which colors feel more like you?',
+    opts: () => ({ a: { color: -2 }, b: { color: 2 }, same: { color: 0 } }),
+    say: t => ['Color ' + sg(t.color), t.color > 0 ? 'Richer color' : t.color < 0 ? 'Quieter color' : 'Right down the middle'] },
+  color2: { lens: 'Color', photo: 'flowers', q: 'Closer now. Better with 1, or 2?',
+    opts: t => {
+      const c = t.color;
+      if (c > 0) return { a: { color: c - 1 }, b: { color: Math.min(4, c + 2) }, same: { color: c } };
+      if (c < 0) return { a: { color: c + 1 }, b: { color: Math.max(-4, c - 2) }, same: { color: c } };
+      return { a: { color: -1 }, b: { color: 1 }, same: { color: 0 } };
+    },
+    say: t => ['Color ' + sg(t.color), t.color >= 3 ? 'Bold, saturated color' : t.color > 0 ? 'A bit richer than standard' : t.color <= -3 ? 'Quiet, muted color' : t.color < 0 ? 'A bit softer than standard' : 'Standard color'] },
+  contrast: { lens: 'Contrast', photo: { color: 'street', bw: 'night' }, q: 'Which has the light you like?',
+    opts: () => ({ a: { H: -1, S: -1 }, b: { H: 1.5, S: 2 }, same: { H: 0, S: 0.5 } }),
+    say: t => ['Highlight ' + sg(t.H) + ', Shadow ' + sg(t.S), t.S >= 2 ? 'Punchy contrast' : t.S < 0 ? 'Soft, gentle contrast' : 'Moderate contrast'] },
+  shadows: { lens: 'Shadows', photo: 'cafe', q: 'Look at the darker areas. Which shadows?',
+    opts: t => ({ a: { S: clamp(t.S - 1.5, -2, 4) }, b: { S: clamp(t.S + 1.5, -2, 4) }, same: { S: t.S } }),
+    say: t => ['Shadow ' + sg(t.S), t.S <= -1 ? 'Lifted, faded shadows' : t.S >= 2 ? 'Deep, inky shadows' : 'Natural shadows'] },
+  warm1: { lens: 'White balance', photo: 'stripes', q: 'Look at her skin and the white stripes. Which light?',
+    opts: () => ({ a: { W: -2 }, b: { W: 3 }, same: { W: 0 } }),
+    say: t => ['WB shift ' + wbShort(look(t)), t.W > 0 ? 'Warmer light' : t.W < 0 ? 'Cooler light' : 'Neutral light'] },
+  warm2: { lens: 'White balance', photo: 'stripes', q: 'Closer. Which temperature?',
+    opts: t => t.W > 0 ? { a: { W: 1.5 }, b: { W: 5 }, same: { W: t.W } } : t.W < 0 ? { a: { W: -1 }, b: { W: -4 }, same: { W: t.W } } : { a: { W: -1 }, b: { W: 1.5 }, same: { W: 0 } },
+    say: t => ['WB shift ' + wbShort(look(t)), t.W >= 4 ? 'Golden-hour warm' : t.W > 0 ? 'Gently warm' : t.W <= -3 ? 'Crisp and cool' : t.W < 0 ? 'Slightly cool' : 'Neutral light'] },
+  tint: { lens: 'Tint', photo: 'stripes', q: 'Same warmth, different flavor. Which?',
+    opts: () => ({ a: { T: -2 }, b: { T: 2 }, same: { T: 0 } }),
+    say: t => ['WB shift ' + wbShort(look(t)), t.T > 0 ? (t.W >= 0 ? 'Rosy' : 'Violet') : t.T < 0 ? (t.W >= 0 ? 'Golden' : 'Teal') : 'Clean, no tint'] },
+  exposure: { lens: 'Brightness', photo: 'sweater', q: 'Which brightness sets the mood?',
+    opts: () => ({ a: { exp: -0.67 }, b: { exp: 0.67 }, same: { exp: 0 } }),
+    say: t => ['Exposure ' + (t.exp > 0 ? '+2/3' : t.exp < 0 ? MINUS + '2/3' : '±0'), t.exp > 0 ? 'Bright and airy' : t.exp < 0 ? 'Dark and moody' : 'Straight down the middle'] },
+  grain1: { lens: 'Grain', photo: { color: 'coast', bw: 'night' }, q: 'Look closely at the smooth areas. Clean, or textured?',
+    opts: () => ({ a: { grain: 0, grainSize: 0, gs: 1 }, b: { grain: 2, grainSize: 0, gs: 1 }, same: { grain: 1, grainSize: 0, gs: 1 } }),
+    say: t => ['Grain effect ' + grainTxt(t), t.grain ? 'Film texture' : 'Clean and smooth'] },
+  grain2: { lens: 'Grain', photo: { color: 'coast', bw: 'night' }, q: 'Which kind of texture?', skip: t => t.gs && t.grain !== 2,
+    opts: () => ({ a: { grain: 1, grainSize: 0 }, b: { grain: 2, grainSize: 1 }, same: { grain: 2, grainSize: 0 } }),
+    say: t => ['Grain effect ' + grainTxt(t), t.grainSize ? 'Chunky and gritty' : t.grain === 1 ? 'Fine and subtle' : 'Fine but present'] },
+  crisp: { lens: 'Detail', photo: { color: 'flowers', bw: 'street' }, q: 'Look at the edges and fine detail. Which?',
+    opts: () => ({ a: { sharp: 2, clarity: 0 }, b: { sharp: -2, clarity: -3 }, same: { sharp: 0, clarity: 0 } }),
+    say: t => ['Sharpness ' + sg(t.sharp) + ', Clarity ' + sg(t.clarity), t.sharp > 0 ? 'Crisp and clean' : t.sharp < 0 ? 'Soft, filmic edges' : 'Natural detail'] },
+  depth: { lens: 'Color depth', photo: 'coast', q: 'Look at the sky and the sea. Which color?',
+    opts: () => ({ a: { cce: 0, ccb: 0 }, b: { cce: 2, ccb: 2 }, same: { cce: 1, ccb: 1 } }),
+    say: t => ['Color Chrome ' + lvl(t.cce) + ', FX Blue ' + lvl(t.ccb), t.cce === 2 ? 'Dense, deep color' : t.cce ? 'A little extra depth' : 'Light and airy'] },
+  night: { lens: 'Night light', photo: 'night', q: 'Under streetlights: corrected, or warm glow?',
+    opts: () => ({ a: { wb: 'auto' }, b: { wb: 'daylight' }, same: { wb: 'auto' } }),
+    say: t => ['White balance ' + (t.wb === 'daylight' ? 'Daylight' : 'Auto'), t.wb === 'daylight' ? 'Warm glow, like real film' : 'Corrected, true to life'] },
+  film1: { lens: 'Film stock', photo: 'stripes', q: 'Two film stocks, tuned to your settings. Which?',
+    enter: t => { t.cands = candidates(t); },
+    opts: t => ({ a: { sim: t.cands[1] }, b: { sim: t.cands[2] }, same: { sim: t.cands[1] } }),
+    say: t => [SIMS[t.sim].label, SIMS[t.sim].blurb] },
+  film2: { lens: 'Film stock', photo: 'street', q: 'The final flip. Which film?',
+    opts: t => ({ a: { sim: t.cands[0] }, b: { sim: t.sim }, same: { sim: t.cands[0] } }),
+    say: t => [SIMS[t.sim].label, SIMS[t.sim].blurb] },
+  filter: { lens: 'Lens filter', photo: 'coast', q: 'Look at the sky. Which filter?',
+    opts: () => ({ a: { filter: 'ye' }, b: { filter: 'r' }, same: { filter: 'ye' } }),
+    say: t => [t.filter === 'r' ? 'ACROS+R' : 'ACROS+Ye', t.filter === 'r' ? 'Red filter: dark, dramatic skies' : 'Yellow filter: natural skies'] },
+  tone: { lens: 'Toning', photo: 'stripes', q: 'Pure gray, or a warm print tone?',
+    opts: () => ({ a: { wc: 0 }, b: { wc: 4 }, same: { wc: 1 } }),
+    say: t => ['Monochromatic color WC ' + sg(t.wc), t.wc >= 3 ? 'Warm, like a fiber print' : t.wc ? 'A whisper of warmth' : 'Neutral gray'] }
+};
+const PLAN = {
+  color: ['mode', 'color1', 'color2', 'contrast', 'shadows', 'warm1', 'warm2', 'tint', 'exposure', 'grain1', 'grain2', 'crisp', 'depth', 'night', 'film1', 'film2'],
+  bw: ['mode', 'contrast', 'shadows', 'filter', 'exposure', 'grain1', 'grain2', 'tone', 'crisp']
+};
+
+/* ---------- photos and rendering ---------- */
+const preps = new Map(), loading = new Map();
+function ensurePrep(key) {
+  if (preps.has(key)) { const p = preps.get(key); preps.delete(key); preps.set(key, p); return Promise.resolve(p); }
+  if (loading.has(key)) return loading.get(key);
+  const pr = new Promise((res, rej) => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'); c.width = W0; c.height = H0;
+      const x = c.getContext('2d', { willReadFrequently: true });
+      x.drawImage(img, 0, 0, W0, H0);
+      const p = E.prepare({ width: W0, height: H0, data: x.getImageData(0, 0, W0, H0).data });
+      preps.set(key, p); loading.delete(key);
+      while (preps.size > 4) preps.delete(preps.keys().next().value);
+      res(p);
+    };
+    img.onerror = () => { loading.delete(key); rej(new Error('photo ' + key)); };
+    img.src = PHOTOS[key].src;
+  });
+  loading.set(key, pr);
+  return pr;
+}
+const work = document.createElement('canvas'); work.width = W0; work.height = H0;
+const wctx = work.getContext('2d');
+let buf = null;
+async function paint(canvas, key, settings) {
+  const p = await ensurePrep(key);
+  if (!buf) buf = wctx.createImageData(W0, H0);
+  E.render(p, settings, PHOTOS[key].scene, buf.data);
+  const ctx = canvas.getContext('2d');
+  if (canvas.width === W0 && canvas.height === H0) ctx.putImageData(buf, 0, 0);
+  else { wctx.putImageData(buf, 0, 0); ctx.drawImage(work, 0, 0, canvas.width, canvas.height); }
+}
+
+/* ---------- state ---------- */
+let state = { view: 'intro', idx: 0, t: BASE(), hist: [], flip: false, showing: 1, pv: 'stripes', pvShow: 1 };
+let busy = false, demoT = null, introT = null, revealT = null;
+const plan = () => PLAN[state.t.mode === 'bw' ? 'bw' : 'color'];
+const stepId = () => plan()[state.idx];
+const photoOf = st => typeof st.photo === 'string' ? st.photo : st.photo[state.t.mode === 'bw' ? 'bw' : 'color'];
+function progress() {
+  const live = plan().filter(id => !(STEPS[id].skip && STEPS[id].skip(state.t)));
+  const n = live.indexOf(stepId()) + 1;
+  $('count').textContent = n + ' / ' + live.length;
+  $('barFill').style.width = (100 * (n - 1) / live.length) + '%';
+}
+function setView(v) {
+  state.view = v;
+  ['intro', 'exam', 'result'].forEach(id => { $(id).hidden = id !== v; });
+  if (v !== 'intro') stopIntro();
+  window.scrollTo(0, 0);
+  if (v === 'exam') sizeFrame();
+}
+
+/* exam frame sizing: the photo fills whatever height the phone gives it */
+function sizeFrame() {
+  const st = $('stage'), cs = getComputedStyle(st);
+  const w = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 18;
+  const h = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 18;
+  if (w <= 0 || h <= 0) return;
+  const fw = Math.floor(Math.min(w, h * W0 / H0));
+  $('frame').style.width = fw + 'px';
+  $('frame').style.height = Math.round(fw * H0 / W0) + 'px';
+}
+const ro = new ResizeObserver(sizeFrame);
+ro.observe($('stage'));
+
+function show(n) {
+  state.showing = n;
+  $('c1').style.visibility = n === 1 ? 'visible' : 'hidden';
+  $('c2').style.visibility = n === 2 ? 'visible' : 'hidden';
+  $('badge').textContent = n;
+  $('a1').classList.toggle('on', n === 1);
+  $('a2').classList.toggle('on', n === 2);
+  const f = $('frame'); f.classList.remove('flipping'); void f.offsetWidth; f.classList.add('flipping');
+}
+function stopDemo() { clearTimeout(demoT); demoT = null; }
+function demo() {
+  stopDemo();
+  if (calm) return;
+  demoT = setTimeout(() => { show(2); demoT = setTimeout(() => { show(1); demoT = null; }, 800); }, 800);
+}
+
+const mkCanvas = () => { const c = document.createElement('canvas'); c.width = W0; c.height = H0; return c; };
+const off1 = mkCanvas(), off2 = mkCanvas();
+async function renderRound() {
+  const st = STEPS[stepId()];
+  if (st.enter) st.enter(state.t);
+  const o = st.opts(state.t), l1 = state.flip ? o.b : o.a, l2 = state.flip ? o.a : o.b, key = photoOf(st);
+  await paint(off1, key, look(Object.assign({}, state.t, l1)));
+  await paint(off2, key, look(Object.assign({}, state.t, l2)));
+}
+function commitRound() {
+  const st = STEPS[stepId()];
+  $('lensName').textContent = st.lens;
+  $('qText').textContent = st.q;
+  $('a0').textContent = st.same || 'Same';
+  $('back').textContent = state.hist.length ? '← Back' : '← Exit';
+  progress();
+  $('c1').getContext('2d').drawImage(off1, 0, 0);
+  $('c2').getContext('2d').drawImage(off2, 0, 0);
+  show(1);
+  demo();
+}
+async function setupRound() {
+  await frameTick();
+  await renderRound();
+  commitRound();
+}
+
+async function answer(which) {
+  if (busy || state.view !== 'exam') return;
+  busy = true; stopDemo();
+  const st = STEPS[stepId()], o = st.opts(state.t);
+  const pick = which === 0 ? o.same : (which === 1) !== state.flip ? o.a : o.b;
+  state.hist.push({ idx: state.idx, t: clone(state.t), flip: state.flip });
+  Object.assign(state.t, pick);
+  if (which) show(which);
+  const s = st.say(state.t);
+  $('rvA').textContent = s[0]; $('rvB').textContent = s[1];
+  $('reveal').classList.add('on'); $('frame').classList.add('revealing');
+  let i = state.idx + 1;
+  while (i < plan().length && STEPS[plan()[i]].skip && STEPS[plan()[i]].skip(state.t)) i++;
+  const done = i >= plan().length;
+  let next = null;
+  if (!done) { state.idx = i; state.flip = Math.random() < 0.5; next = frameTick().then(renderRound); }
+  await Promise.all([wait(calm ? 900 : 1250), next]);
+  $('reveal').classList.remove('on'); $('frame').classList.remove('revealing');
+  busy = false;
+  if (done) finish(); else commitRound();
+}
+async function back() {
+  if (busy) return;
+  stopDemo();
+  const h = state.hist.pop();
+  if (!h) { setView('intro'); startIntro(); return; }
+  state.idx = h.idx; state.t = h.t; state.flip = h.flip;
+  busy = true;
+  await setupRound();
+  busy = false;
+}
+async function startExam(mode) {
+  state.t = BASE(); state.hist = []; state.idx = 0; state.flip = Math.random() < 0.5;
+  if (mode === 'bw') { state.t.mode = 'bw'; state.t.sim = 'acros'; state.idx = 1; }
+  setView('exam');
+  busy = true;
+  await setupRound();
+  busy = false;
+}
+
+/* ---------- prescription ---------- */
+function recipeName(t, c) {
+  const base = { provia: 'Provia', velvia: 'Velvia', astia: 'Astia', reala: 'Reala', proneg: 'Portrait Neg', chrome: 'Chrome', cneg: 'Neg', nneg: 'Nostalgia', eterna: 'Cinema', bleach: 'Bleach', acros: 'Acros', mono: 'Mono' }[c.sim];
+  let adj;
+  if (t.mode === 'bw') adj = t.filter === 'r' ? 'Red Sky' : t.grain === 2 && t.grainSize ? 'Gritty' : t.wc >= 3 ? 'Warm Print' : t.S >= 2 ? 'Inky' : 'Silver';
+  else if (t.W >= 2) adj = t.T > 0 ? 'Rosy' : 'Golden';
+  else if (t.W <= -1.5) adj = 'Blue Hour';
+  else if (t.exp < 0) adj = 'Moody';
+  else if (t.exp > 0) adj = 'Airy';
+  else if (t.grain === 2 && t.grainSize) adj = 'Gritty';
+  else if (t.color >= 3) adj = 'Vivid';
+  else if (t.color <= -2) adj = 'Faded';
+  else if (t.S >= 2) adj = 'Punchy';
+  else adj = 'Everyday';
+  return adj + ' ' + base;
+}
+function buildRx(t) {
+  const mono = t.mode === 'bw', c = look(t), sim = SIMS[c.sim];
+  const dr = t.H >= 1.5 ? 200 : 400, isoMin = dr === 400 ? 500 : 250, isoMax = t.grain ? 12800 : 6400;
+  const rows = [];
+  rows.push(['Film simulation', mono ? 'ACROS' + (t.filter === 'r' ? '+R' : t.filter === 'ye' ? '+Ye' : t.filter === 'g' ? '+G' : '') : sim.label, sim.blurb]);
+  rows.push(['Grain effect', grainTxt(t), t.grain ? '' : '']);
+  if (!mono) { rows.push(['Color chrome effect', lvl(t.cce)]); rows.push(['Color chrome FX blue', lvl(t.ccb)]); }
+  rows.push(['White balance', (t.wb === 'daylight' && !mono ? 'Daylight' : 'Auto') + ', ' + wbShort(c), t.wb === 'daylight' && !mono ? 'Daylight keeps lamps and streetlights orange, like film.' : '']);
+  rows.push(['Dynamic range', 'DR' + dr]);
+  rows.push(['Highlight', sg(c.H)]);
+  rows.push(['Shadow', sg(c.S)]);
+  rows.push(mono ? ['Monochromatic color', 'WC ' + sg(t.wc) + ', MG 0'] : ['Color', sg(c.color)]);
+  rows.push(['Sharpness', sg(t.sharp)]);
+  rows.push(['High ISO NR', t.grain ? MINUS + '4' : MINUS + '2']);
+  rows.push(['Clarity', sg(t.clarity), t.clarity ? 'Clarity adds a short save delay after each shot. Set it to 0 if that bugs you.' : '']);
+  rows.push(['ISO', 'Auto, ' + isoMin + ' to ' + isoMax, 'DR' + dr + ' needs ISO ' + isoMin + ' or higher.']);
+  rows.push(['Exposure compensation', t.exp > 0.3 ? '+1/3 to +2/3' : t.exp < -0.3 ? MINUS + '2/3 to ' + MINUS + '1/3' : '0 to +1/3']);
+  return { name: recipeName(t, c), rows, look: c };
+}
+function chipsFor(t) {
+  const out = [];
+  out.push(t.mode === 'bw' ? 'Black and white' : t.color > 0 ? 'Richer color' : t.color < 0 ? 'Muted color' : 'Natural color');
+  out.push(t.S >= 2 ? 'Deep shadows' : t.S <= -1 ? 'Lifted shadows' : 'Natural shadows');
+  out.push(t.H >= 1.5 ? 'Bright, punchy highlights' : t.H < 0 ? 'Soft highlights' : 'Even highlights');
+  if (t.mode !== 'bw') out.push(t.W > 0 ? (t.T > 0 ? 'Warm, rosy light' : t.T < 0 ? 'Warm, golden light' : 'Warm light') : t.W < 0 ? 'Cool light' : 'Neutral light');
+  out.push(t.exp > 0 ? 'Bright and airy' : t.exp < 0 ? 'Dark and moody' : 'Middle exposure');
+  out.push(t.grain ? (t.grainSize ? 'Chunky grain' : t.grain === 2 ? 'Visible grain' : 'Fine grain') : 'No grain');
+  out.push(t.sharp > 0 ? 'Crisp detail' : t.sharp < 0 ? 'Soft edges' : 'Natural detail');
+  if (t.mode !== 'bw') { out.push(t.cce === 2 ? 'Dense color' : t.cce ? 'Some color depth' : 'Airy color'); out.push(t.wb === 'daylight' ? 'Orange night light' : 'Corrected night light'); }
+  else { out.push(t.filter === 'r' ? 'Dark, dramatic skies' : 'Natural skies'); out.push(t.wc ? 'Warm print tone' : 'Neutral gray'); }
+  return out;
+}
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+let currentRx = null, thumbJob = 0;
+function finish() {
+  try { localStorage.setItem('x100vi-rx', JSON.stringify({ t: state.t })); } catch (e) {}
+  showResult();
+}
+function showResult() {
+  const t = state.t, rx = buildRx(t);
+  currentRx = rx;
+  $('rName').textContent = rx.name; $('rxName').textContent = rx.name;
+  $('rxRows').innerHTML = rx.rows.map(r => '<div class="rxrow"><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b>' + (r[2] ? '<small>' + esc(r[2]) + '</small>' : '') + '</div>').join('');
+  $('chips').innerHTML = chipsFor(t).map(c => '<span class="chip">' + esc(c) + '</span>').join('');
+  $('other').textContent = t.mode === 'bw' ? 'Try the color exam' : 'Try the black and white exam';
+  $('copied').hidden = true;
+  setView('result');
+  $('thumbs').innerHTML = GALLERY.map(k => '<button data-k="' + k + '" aria-label="Preview on ' + k + ' photo"><canvas width="159" height="198"></canvas></button>').join('');
+  previewPhoto(GALLERY.indexOf(state.pv) >= 0 ? state.pv : 'stripes');
+  const job = ++thumbJob;
+  (async () => {
+    for (const k of GALLERY) {
+      if (job !== thumbJob || state.view !== 'result') return;
+      await frameTick();
+      const cv = $('thumbs').querySelector('[data-k="' + k + '"] canvas');
+      if (cv) await paint(cv, k, rx.look);
+    }
+  })();
+}
+async function previewPhoto(k) {
+  state.pv = k;
+  [...$('thumbs').children].forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  await paint($('p1'), k, currentRx.look);
+  await paint($('p2'), k, look(BASE(), 'provia'));
+  pvShow(1);
+}
+function pvShow(n) {
+  state.pvShow = n;
+  $('p1').style.visibility = n === 1 ? 'visible' : 'hidden';
+  $('p2').style.visibility = n === 2 ? 'visible' : 'hidden';
+  $('pBadge').textContent = n === 1 ? 'Yours' : 'Standard';
+  const f = $('pFrame'); f.classList.remove('flipping'); void f.offsetWidth; f.classList.add('flipping');
+}
+function rxText() {
+  return currentRx.name + ' (Fujifilm X100VI recipe)\n' + currentRx.rows.map(r => r[0] + ': ' + r[1]).join('\n');
+}
+async function copyRx() {
+  const text = rxText();
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    ta.remove();
+  }
+  $('copied').textContent = ok ? 'Copied' : 'Select and copy the card instead';
+  $('copied').hidden = false;
+}
+
+/* ---------- intro demo ---------- */
+function stopIntro() { clearInterval(introT); introT = null; }
+async function startIntro() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('x100vi-rx') || 'null'); } catch (e) {}
+  if (saved && saved.t) {
+    $('last').hidden = false;
+    $('lastBtn').textContent = buildRx(saved.t).name;
+    $('lastBtn').onclick = () => { state.t = saved.t; showResult(); };
+  }
+  await paint($('d1'), 'street', look(BASE(), 'provia'));
+  const demoLook = Object.assign(BASE(), { sim: 'cneg', color: -1, S: 2, H: 0.5, W: 1.4, T: -1, grain: 1 });
+  await paint($('d2'), 'street', look(demoLook));
+  let n = 1;
+  const flipD = () => { n = 3 - n; $('d1').style.visibility = n === 1 ? 'visible' : 'hidden'; $('d2').style.visibility = n === 2 ? 'visible' : 'hidden'; $('dBadge').textContent = n; const f = $('demoFrame'); f.classList.remove('flipping'); void f.offsetWidth; f.classList.add('flipping'); };
+  $('d2').style.visibility = 'hidden';
+  $('demoFrame').onclick = flipD;
+  stopIntro();
+  if (!calm) introT = setInterval(flipD, 1600);
+  ['coast', 'flowers', 'stripes'].forEach(k => ensurePrep(k).catch(() => {}));
+}
+
+/* ---------- events ---------- */
+$('start').onclick = () => startExam();
+$('frame').onclick = () => { if (!busy) { stopDemo(); show(3 - state.showing); } };
+$('frame').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); stopDemo(); show(3 - state.showing); } };
+$('a1').onclick = () => answer(1);
+$('a2').onclick = () => answer(2);
+$('a0').onclick = () => answer(0);
+$('back').onclick = back;
+$('pFrame').onclick = () => pvShow(3 - state.pvShow);
+$('pFrame').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); pvShow(3 - state.pvShow); } };
+$('thumbs').onclick = e => { const b = e.target.closest('button'); if (b) previewPhoto(b.dataset.k); };
+$('copy').onclick = copyRx;
+$('retake').onclick = () => startExam();
+$('retake2').onclick = () => startExam();
+$('other').onclick = () => startExam(state.t.mode === 'bw' ? 'color' : 'bw');
+document.addEventListener('keydown', e => {
+  if (state.view !== 'exam' || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === ' ' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); if (!busy) { stopDemo(); show(3 - state.showing); } }
+  else if (e.key === '1') answer(1);
+  else if (e.key === '2') answer(2);
+  else if (e.key === '0' || e.key === '=') answer(0);
+  else if (e.key === 'Backspace') back();
+});
+
+/* ---------- boot, keeping a game in progress across reloads ---------- */
+function start(data) {
+  if (data && data.view && data.t) {
+    state = Object.assign(state, data);
+    if (state.view === 'exam') { setView('exam'); busy = true; setupRound().then(() => { busy = false; }); return; }
+    if (state.view === 'result') { showResult(); return; }
+  }
+  setView('intro');
+  startIntro();
+}
+if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ view: state.view, idx: state.idx, t: state.t, hist: state.hist, flip: state.flip, pv: state.pv }));
+if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start);
+else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
+}
+</script>
+</body>
+</html>
