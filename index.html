@@ -1038,6 +1038,7 @@ function back() {
 }
 function startExam(mode) {
   if (revealing) return;
+  track(mode ? 'started-' + mode + '-from-results' : 'started', 'Started an exam');
   state.t = BASE(); state.hist = []; state.idx = 0; state.flip = Math.random() < 0.5; state.fixed = !!mode;
   if (mode === 'bw') { state.t.mode = 'bw'; state.t.sim = 'acros'; }
   $('c1').style.visibility = $('c2').style.visibility = 'hidden';
@@ -1179,7 +1180,9 @@ const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;'
 let currentRx = null, thumbJob = 0, pvJob = 0, matches = [], pvLook = null;
 function finish() {
   try { localStorage.setItem('x100vi-rx', JSON.stringify({ t: state.t })); } catch (e) {}
+  track('finished-' + state.t.mode, 'Finished the ' + (state.t.mode === 'bw' ? 'B&W' : 'color') + ' exam');
   showResult();
+  if (matches[0]) track('top-match/' + matches[0].r.name, 'Top match: ' + matches[0].r.name);
 }
 function card(m, i) {
   return '<article class="mcard" data-i="' + i + '"><div class="mtop"><h4>' + esc(m.r.name) + '</h4><span class="pct">' + m.pct + '% match</span></div>' +
@@ -1343,6 +1346,21 @@ function start(data) {
   setView('intro');
   startIntro();
 }
+/* ---------- visit counts: GoatCounter, only on the public site, no cookies ---------- */
+const STATS_CODE = 'zacfilmexam';
+const statsOn = /\.github\.io$/.test(location.hostname) && !/^__/.test(STATS_CODE);
+if (statsOn) {
+  const sc = document.createElement('script');
+  sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+  sc.dataset.goatcounter = 'https://' + STATS_CODE + '.goatcounter.com/count';
+  document.head.appendChild(sc);
+}
+function track(path, title) {
+  if (!statsOn) return;
+  const go = () => { try { window.goatcounter.count({ path, title, event: true }); } catch (e) {} };
+  if (window.goatcounter && window.goatcounter.count) go(); else setTimeout(() => { if (window.goatcounter && window.goatcounter.count) go(); }, 3000);
+}
+
 const hot = window.claude && window.claude.hot;
 if (hot && hot.snapshot) hot.snapshot(() => ({ view: state.view, idx: state.idx, t: state.t, hist: state.hist, flip: state.flip, fixed: state.fixed, pv: state.pv }));
 if (hot && hot.ready) hot.ready(start);
